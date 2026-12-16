@@ -1,4 +1,4 @@
-<app-header></app-header>
+<app-header />
 <main class="home">
   <h1 class="visually-hidden">Movies</h1>
 
@@ -13,8 +13,8 @@
           class="form-control"
           aria-label="Search movies"
           placeholder="Search movies"
-          [ngModel]="query"
-          (ngModelChange)="update($event, sort)"
+          [ngModel]="query()"
+          (ngModelChange)="update($event, sort())"
         />
       </div>
 
@@ -23,8 +23,8 @@
         <select
           id="sort"
           class="form-select"
-          [ngModel]="sort"
-          (ngModelChange)="update(query, $event)"
+          [ngModel]="sort()"
+          (ngModelChange)="update(query(), $event)"
         >
           <option value="featured">Featured</option>
           <option value="rating">Highest rated</option>
@@ -33,74 +33,79 @@
       </div>
     </div>
 
-    <div class="message" role="alert" *ngIf="failed">
-      <p>We couldn’t load the movies. Check your connection and try again.</p>
-      <button type="button" class="btn btn-primary" (click)="load()">
-        Try again
-      </button>
-    </div>
+    @if (movies.failed()) {
+      <div class="message" role="alert">
+        <p>We couldn’t load the movies. Check your connection and try again.</p>
+        <button type="button" class="btn btn-primary" (click)="movies.retry()">
+          Try again
+        </button>
+      </div>
+    }
 
-    <ng-container *ngIf="catalogue && isFeatured">
-      <section aria-labelledby="trending-title">
-        <h2 id="trending-title">Trending movies</h2>
-        <ul class="movie-grid">
-          <li *ngFor="let movie of catalogue.trending">
-            <app-movie-card [movie]="movie"></app-movie-card>
-          </li>
-        </ul>
-      </section>
+    @if (movies.catalogue(); as catalogue) {
+      @if (isFeatured()) {
+        <section aria-labelledby="trending-title">
+          <h2 id="trending-title">Trending movies</h2>
+          <ul class="movie-grid">
+            @for (movie of catalogue.trending; track movie.id) {
+              <li><app-movie-card [movie]="movie" /></li>
+            }
+          </ul>
+        </section>
 
-      <section aria-labelledby="theatre-title">
-        <h2 id="theatre-title">Popular in theatres</h2>
-        <ul class="movie-grid">
-          <li *ngFor="let movie of catalogue.theatre">
-            <app-movie-card [movie]="movie"></app-movie-card>
-          </li>
-        </ul>
-      </section>
-    </ng-container>
-
-    <section aria-labelledby="results-title" *ngIf="catalogue && !isFeatured">
-      <h2 id="results-title" role="status">
-        {{ results.length }} {{ results.length === 1 ? "movie" : "movies" }}
-        <ng-container *ngIf="query.trim()">for “{{ query.trim() }}”</ng-container>
-      </h2>
-      <ul class="movie-grid" *ngIf="results.length; else noResults">
-        <li *ngFor="let movie of results">
-          <app-movie-card [movie]="movie"></app-movie-card>
-        </li>
-      </ul>
-      <ng-template #noResults>
-        <div class="message">
-          <p>Check the spelling, or try part of the title.</p>
-          <button
-            type="button"
-            class="btn btn-outline-primary"
-            (click)="update('', sort)"
-          >
-            Clear search
-          </button>
-        </div>
-      </ng-template>
-    </section>
+        <section aria-labelledby="theatre-title">
+          <h2 id="theatre-title">Popular in theatres</h2>
+          <ul class="movie-grid">
+            @for (movie of catalogue.theatre; track movie.id) {
+              <li><app-movie-card [movie]="movie" /></li>
+            }
+          </ul>
+        </section>
+      } @else {
+        <section aria-labelledby="results-title">
+          <h2 id="results-title" role="status">
+            {{ results().length }}
+            {{ results().length === 1 ? "movie" : "movies" }}
+            @if (query().trim(); as search) {
+              for “{{ search }}”
+            }
+          </h2>
+          @if (results().length) {
+            <ul class="movie-grid">
+              @for (movie of results(); track movie.id) {
+                <li><app-movie-card [movie]="movie" /></li>
+              }
+            </ul>
+          } @else {
+            <div class="message">
+              <p>Check the spelling, or try part of the title.</p>
+              <button
+                type="button"
+                class="btn btn-outline-primary"
+                (click)="update('', sort())"
+              >
+                Clear search
+              </button>
+            </div>
+          }
+        </section>
+      }
+    }
   </div>
 
-  <section
-    class="popular on-primary"
-    aria-labelledby="popular-title"
-    *ngIf="catalogue"
-  >
-    <h2 id="popular-title">All time popular</h2>
-    <ul>
-      <li *ngFor="let movie of catalogue.popular">
-        <a [routerLink]="['/movie', movie.id]">
-          <span class="name">{{ movie.name }}</span>
-          <app-star-rating
-            [rating]="movie.rating"
-            [isReadOnly]="true"
-          ></app-star-rating>
-        </a>
-      </li>
-    </ul>
-  </section>
+  @if (movies.catalogue(); as catalogue) {
+    <section class="popular on-primary" aria-labelledby="popular-title">
+      <h2 id="popular-title">All time popular</h2>
+      <ul>
+        @for (movie of catalogue.popular; track movie.id) {
+          <li>
+            <a [routerLink]="['/movie', movie.id]">
+              <span class="name">{{ movie.name }}</span>
+              <app-star-rating [rating]="movie.rating" [isReadOnly]="true" />
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  }
 </main>

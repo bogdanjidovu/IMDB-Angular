@@ -1,28 +1,23 @@
-import { Component, OnInit } from '@angular/core';
-import { Movie } from '../models/movie';
+import { Component, computed, inject, untracked } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { MovieCardComponent } from '../feature/movie-card/movie-card.component';
+import { HeaderComponent } from '../header/header.component';
 import { MovieService } from '../services/movie.service';
 import { WatchlistService } from '../services/watchlist.service';
 
 @Component({
   selector: 'app-watchlist',
+  imports: [HeaderComponent, MovieCardComponent, RouterLink],
   templateUrl: './watchlist.component.html',
-  styleUrls: ['./watchlist.component.scss'],
+  styleUrl: './watchlist.component.scss',
 })
-export class WatchlistComponent implements OnInit {
-  /** Set once, so a movie removed by mistake stays here to be added back. */
-  saved?: Movie[];
-  failed = false;
+export class WatchlistComponent {
+  protected readonly movies = inject(MovieService);
+  protected readonly watchlist = inject(WatchlistService);
 
-  constructor(
-    private movies: MovieService,
-    public watchlist: WatchlistService
-  ) {}
-
-  ngOnInit(): void {
-    this.movies.movies$.subscribe({
-      next: (movies) =>
-        (this.saved = movies.filter(({ id }) => this.watchlist.has(id))),
-      error: () => (this.failed = true),
-    });
-  }
+  /** Untracked, so a movie removed by mistake stays here to be added back. */
+  protected readonly saved = computed(() => {
+    const movies = this.movies.all();
+    return untracked(() => movies?.filter(({ id }) => this.watchlist.has(id)));
+  });
 }

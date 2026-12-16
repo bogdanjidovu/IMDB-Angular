@@ -1,21 +1,20 @@
-<span class="score" *ngIf="isReadOnly; else input">
-  <ng-container *ngTemplateOutlet="heart; context: { fill: 100 }"></ng-container>
-  <span aria-hidden="true">{{ rating | number: "1.1-2" }}</span>
-  <span class="visually-hidden">Rated {{ rating }} out of 5</span>
-</span>
-
-<ng-template #input>
+@if (isReadOnly()) {
+  <span class="score">
+    <ng-container *ngTemplateOutlet="heart; context: { fill: 100 }" />
+    <span aria-hidden="true">{{ rating() | number: "1.1-2" }}</span>
+    <span class="visually-hidden">Rated {{ rating() }} out of 5</span>
+  </span>
+} @else {
   <ngb-rating
     class="input"
     [(rate)]="rating"
-    (rateChange)="ratingChange.emit($event)"
     [starTemplate]="heart"
     [max]="5"
     aria-label="Your rating"
-    [attr.aria-invalid]="errorId ? true : null"
-    [attr.aria-describedby]="errorId || null"
-  ></ngb-rating>
-</ng-template>
+    [attr.aria-invalid]="errorId() ? true : null"
+    [attr.aria-describedby]="errorId() || null"
+  />
+}
 
 <ng-template #heart let-fill="fill">
   <svg

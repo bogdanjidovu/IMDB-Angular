@@ -1,66 +1,70 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { Subscription } from 'rxjs';
-import { Catalogue, Movie } from '../models/movie';
+import {
+  Component,
+  computed,
+  inject,
+  input,
+  linkedSignal,
+} from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { MovieCardComponent } from '../feature/movie-card/movie-card.component';
+import { StarRatingComponent } from '../feature/star-rating/star-rating.component';
+import { HeaderComponent } from '../header/header.component';
 import { MovieService } from '../services/movie.service';
 
 type Sort = 'featured' | 'rating' | 'title';
 
 @Component({
   selector: 'app-home',
+  imports: [
+    FormsModule,
+    HeaderComponent,
+    MovieCardComponent,
+    RouterLink,
+    StarRatingComponent,
+  ],
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss'],
+  styleUrl: './home.component.scss',
 })
-export class HomeComponent implements OnInit, OnDestroy {
-  catalogue?: Catalogue;
-  failed = false;
-  results: Movie[] = [];
+export class HomeComponent {
+  protected readonly movies = inject(MovieService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
 
-  query = '';
-  sort: Sort = 'featured';
+  // The router fills these from ?q= and ?sort=, so that coming back from a
+  // movie restores the list.
+  readonly urlQuery = input<string>(undefined, { alias: 'q' });
+  readonly urlSort = input<string>(undefined, { alias: 'sort' });
 
-  private params?: Subscription;
-
-  constructor(
-    private movies: MovieService,
-    private route: ActivatedRoute,
-    private router: Router
-  ) {}
+  protected readonly query = linkedSignal(() => this.urlQuery() ?? '');
+  protected readonly sort = linkedSignal<Sort>(() => {
+    const sort = this.urlSort();
+    return sort === 'rating' || sort === 'title' ? sort : 'featured';
+  });
 
   /** The default view shows the sections; searching or sorting shows a list. */
-  get isFeatured() {
-    return !this.query.trim() && this.sort === 'featured';
-  }
+  protected readonly isFeatured = computed(
+    () => !this.query().trim() && this.sort() === 'featured'
+  );
 
-  ngOnInit(): void {
-    this.load();
-    // Kept in the URL so that coming back from a movie restores the list.
-    this.params = this.route.queryParamMap.subscribe((params) => {
-      const sort = params.get('sort');
-      this.query = params.get('q') ?? '';
-      this.sort = sort === 'rating' || sort === 'title' ? sort : 'featured';
-      this.updateResults();
-    });
-  }
-
-  ngOnDestroy(): void {
-    this.params?.unsubscribe();
-  }
-
-  load() {
-    this.failed = false;
-    this.movies.catalogue$.subscribe({
-      next: (catalogue) => {
-        this.catalogue = catalogue;
-        this.updateResults();
-      },
-      error: () => (this.failed = true),
-    });
-  }
+  protected readonly results = computed(() => {
+    const query = this.query().trim().toLowerCase();
+    const results = (this.movies.all() ?? []).filter((movie) =>
+      movie.name.toLowerCase().includes(query)
+    );
+    switch (this.sort()) {
+      case 'rating':
+        return results.sort((a, b) => b.rating - a.rating);
+      case 'title':
+        return results.sort((a, b) => a.name.localeCompare(b.name));
+      default:
+        return results;
+    }
+  });
 
   update(query: string, sort: Sort) {
-    this.query = query;
-    this.sort = sort;
+    this.query.set(query);
+    this.sort.set(sort);
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
@@ -69,22 +73,5 @@ export class HomeComponent implements OnInit, OnDestroy {
       },
       replaceUrl: true,
     });
-  }
-
-  private updateResults() {
-    if (!this.catalogue) {
-      return;
-    }
-    const { trending, theatre, popular } = this.catalogue;
-    const query = this.query.trim().toLowerCase();
-    this.results = [...trending, ...theatre, ...popular].filter((movie) =>
-      movie.name.toLowerCase().includes(query)
-    );
-    if (this.sort === 'rating') {
-      this.results.sort((a, b) => b.rating - a.rating);
-    }
-    if (this.sort === 'title') {
-      this.results.sort((a, b) => a.name.localeCompare(b.name));
-    }
   }
 }

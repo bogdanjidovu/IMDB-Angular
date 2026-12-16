@@ -4,7 +4,7 @@ Browse movies, see their ratings and write your own reviews. Inspired by IMDb, a
 
 The app is built in Angular and this is just the frontend part of the application.
 
-It is a frontend-only Angular app: the movies come from JSON files, and reviews and the watchlist are saved in the browser.
+It is a frontend-only Angular 22 app: the movies come from JSON files, and reviews and the watchlist are saved in the browser.
 
 ## Features
 
@@ -25,6 +25,8 @@ Movie page
 ![Movie page with its rating, a personal review and other reviews](/frontend/src/assets/images/readme3.jpg?raw=true)
 
 ## Start the application
+
+You need Node 24.15 or newer (or 22.22.3 or newer on Node 22).
 
 ```
 cd frontend

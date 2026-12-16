@@ -1,4 +1,4 @@
-<app-header></app-header>
+<app-header />
 
 <main>
   <div class="banner on-primary">
@@ -10,131 +10,157 @@
         All movies
       </a>
 
-      <div class="summary" *ngIf="movie">
-        <app-cover [movie]="movie"></app-cover>
-        <div>
-          <h1>{{ movie.name }}</h1>
-          <app-star-rating
-            class="rating"
-            [rating]="movie.rating"
-            [isReadOnly]="true"
-          ></app-star-rating>
-          <button
-            type="button"
-            class="btn btn-light"
-            (click)="watchlist.toggle(movie.id)"
-          >
-            {{
-              watchlist.has(movie.id)
-                ? "Remove from watchlist"
-                : "Add to watchlist"
-            }}
-          </button>
+      @if (movie(); as movie) {
+        <div class="summary">
+          <app-cover [movie]="movie" />
+          <div>
+            <h1>{{ movie.name }}</h1>
+            <app-star-rating
+              class="rating"
+              [rating]="movie.rating"
+              [isReadOnly]="true"
+            />
+            <button
+              type="button"
+              class="btn btn-light"
+              (click)="watchlist.toggle(movie.id)"
+            >
+              {{
+                watchlist.has(movie.id)
+                  ? "Remove from watchlist"
+                  : "Add to watchlist"
+              }}
+            </button>
+          </div>
         </div>
-      </div>
+      }
 
-      <h1 *ngIf="failed">We couldn’t find this movie</h1>
+      @if (failed()) {
+        <h1>We couldn’t find this movie</h1>
+      }
     </div>
   </div>
 
-  <div class="wrap content" *ngIf="movie">
-    <section aria-labelledby="mine-title">
-      <h2 id="mine-title" tabindex="-1" #mineTitle>
-        {{
-          editing ? "Edit your review" : mine ? "Your review" : "Rate this movie"
-        }}
-      </h2>
+  @if (movie(); as movie) {
+    <div class="wrap content">
+      <section aria-labelledby="mine-title">
+        <h2 id="mine-title" tabindex="-1" #mineTitle>
+          {{
+            editing()
+              ? "Edit your review"
+              : mine()
+                ? "Your review"
+                : "Rate this movie"
+          }}
+        </h2>
 
-      <div class="mine" *ngIf="mine && !editing; else form">
-        <app-star-rating
-          class="rating"
-          [rating]="mine.rating"
-          [isReadOnly]="true"
-        ></app-star-rating>
-        <p class="review-text" *ngIf="mine.review">{{ mine.review }}</p>
-        <p class="date">
-          <ng-container *ngIf="profile.name">{{ profile.name }}, </ng-container
-          >{{ mine.published_on | date : "d MMM yyyy" }}
-        </p>
-        <div class="actions">
-          <button type="button" class="btn btn-outline-primary" (click)="edit()">
-            Edit
-          </button>
-          <button
-            type="button"
-            class="btn btn-outline-primary"
-            (click)="remove()"
-          >
-            Delete
-          </button>
-        </div>
-      </div>
-
-      <ng-template #form>
-        <form class="form" (ngSubmit)="submit()">
-          <div class="field">
-            <span class="label" aria-hidden="true">Your rating</span>
+        @if (!editing() && mine(); as mine) {
+          <div class="mine">
             <app-star-rating
-              [(rating)]="draft.rating"
-              (ratingChange)="ratingMissing = false"
-              [errorId]="ratingMissing ? 'rating-error' : ''"
-            ></app-star-rating>
-            <p class="error" id="rating-error" *ngIf="ratingMissing">
-              Choose a rating from 1 to 5
-            </p>
-          </div>
-
-          <div class="field">
-            <label for="review">Review (optional)</label>
-            <textarea
-              id="review"
-              name="review"
-              rows="4"
-              class="form-control"
-              [(ngModel)]="draft.review"
-            ></textarea>
-          </div>
-
-          <div class="actions">
-            <button type="submit" class="btn btn-primary">Save review</button>
-            <button
-              type="button"
-              class="btn btn-outline-primary"
-              *ngIf="editing"
-              (click)="cancel()"
-            >
-              Cancel
-            </button>
-          </div>
-        </form>
-      </ng-template>
-
-      <div class="status">
-        <span role="status">{{ status }}</span>
-        <button type="button" class="undo" *ngIf="deleted" (click)="undo()">
-          Undo
-        </button>
-      </div>
-    </section>
-
-    <section aria-labelledby="reviews-title">
-      <h2 id="reviews-title">Reviews</h2>
-      <ul *ngIf="movie.reviews.length; else noReviews">
-        <li class="review" *ngFor="let review of movie.reviews">
-          <div class="review-top">
-            <span class="author">{{ review.author }}</span>
-            <app-star-rating
-              [rating]="review.rating"
+              class="rating"
+              [rating]="mine.rating"
               [isReadOnly]="true"
-            ></app-star-rating>
+            />
+            @if (mine.review) {
+              <p class="review-text">{{ mine.review }}</p>
+            }
+            <p class="date">
+              @if (profile.name(); as name) {
+                {{ name }},
+              }
+              {{ mine.published_on | date: "d MMM yyyy" }}
+            </p>
+            <div class="actions">
+              <button
+                type="button"
+                class="btn btn-outline-primary"
+                (click)="edit()"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-primary"
+                (click)="remove()"
+              >
+                Delete
+              </button>
+            </div>
           </div>
-          <p class="review-text">{{ review.review }}</p>
-          <p class="date">{{ review.published_on | date : "d MMM yyyy" }}</p>
-        </li>
-      </ul>
-      <ng-template #noReviews>
-        <p class="no-reviews">No one else has reviewed this yet.</p>
-      </ng-template>
-    </section>
-  </div>
+        } @else {
+          <form class="form" (ngSubmit)="submit()">
+            <div class="field">
+              <span class="label" aria-hidden="true">Your rating</span>
+              <app-star-rating
+                [(rating)]="draftRating"
+                (ratingChange)="ratingMissing.set(false)"
+                [errorId]="ratingMissing() ? 'rating-error' : ''"
+              />
+              @if (ratingMissing()) {
+                <p class="error" id="rating-error">
+                  Choose a rating from 1 to 5
+                </p>
+              }
+            </div>
+
+            <div class="field">
+              <label for="review">Review (optional)</label>
+              <textarea
+                id="review"
+                name="review"
+                rows="4"
+                class="form-control"
+                [(ngModel)]="draftText"
+              ></textarea>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn btn-primary">Save review</button>
+              @if (editing()) {
+                <button
+                  type="button"
+                  class="btn btn-outline-primary"
+                  (click)="cancel()"
+                >
+                  Cancel
+                </button>
+              }
+            </div>
+          </form>
+        }
+
+        <div class="status">
+          <span role="status">{{ status() }}</span>
+          @if (deleted()) {
+            <button type="button" class="undo" (click)="undo()">Undo</button>
+          }
+        </div>
+      </section>
+
+      <section aria-labelledby="reviews-title">
+        <h2 id="reviews-title">Reviews</h2>
+        @if (movie.reviews.length) {
+          <ul>
+            @for (review of movie.reviews; track $index) {
+              <li class="review">
+                <div class="review-top">
+                  <span class="author">{{ review.author }}</span>
+                  <app-star-rating
+                    [rating]="review.rating"
+                    [isReadOnly]="true"
+                  />
+                </div>
+                <p class="review-text">{{ review.review }}</p>
+                <p class="date">
+                  {{ review.published_on | date: "d MMM yyyy" }}
+                </p>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="no-reviews">No one else has reviewed this yet.</p>
+        }
+      </section>
+    </div>
+  }
 </main>

@@ -8,11 +8,11 @@ describe('Saved data', () => {
   beforeEach(() => localStorage.clear());
 
   it('should keep the name, and tell "skipped" from "not asked yet"', () => {
-    expect(new ProfileService().name).toBeNull();
+    expect(new ProfileService().name()).toBeNull();
     new ProfileService().save('  ');
-    expect(new ProfileService().name).toBe('');
+    expect(new ProfileService().name()).toBe('');
     new ProfileService().save(' Ada ');
-    expect(new ProfileService().name).toBe('Ada');
+    expect(new ProfileService().name()).toBe('Ada');
   });
 
   it('should keep the watchlist', () => {
@@ -22,7 +22,7 @@ describe('Saved data', () => {
     watchlist.toggle(1);
     expect(new WatchlistService().has(1)).toBeFalse();
     expect(new WatchlistService().has(2)).toBeTrue();
-    expect(new WatchlistService().count).toBe(1);
+    expect(new WatchlistService().count()).toBe(1);
   });
 
   it('should keep and remove reviews', () => {

@@ -1,15 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { movie } from '../../testing';
-import { FeatureModule } from '../feature.module';
 import { CoverComponent } from './cover.component';
 
 describe('CoverComponent', () => {
   let fixture: ComponentFixture<CoverComponent>;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ imports: [FeatureModule] });
     fixture = TestBed.createComponent(CoverComponent);
-    fixture.componentInstance.movie = movie(1, 'Gladiator', 4);
+    fixture.componentRef.setInput('movie', movie(1, 'Gladiator', 4));
     fixture.detectChanges();
   });
 

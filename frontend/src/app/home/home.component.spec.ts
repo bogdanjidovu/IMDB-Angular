@@ -1,63 +1,45 @@
-import {
-  HttpClientTestingModule,
-  HttpTestingController,
-} from '@angular/common/http/testing';
+import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FormsModule } from '@angular/forms';
-import { RouterTestingModule } from '@angular/router/testing';
-import { FeatureModule } from '../feature/feature.module';
-import { HeaderComponent } from '../header/header.component';
-import { flushCatalogue } from '../testing';
+import { flushCatalogue, TEST_PROVIDERS } from '../testing';
 import { HomeComponent } from './home.component';
 
 describe('HomeComponent', () => {
-  let component: HomeComponent;
   let fixture: ComponentFixture<HomeComponent>;
-  let http: HttpTestingController;
 
   const cards = (): string[] =>
     Array.from<HTMLElement>(
       fixture.nativeElement.querySelectorAll('app-movie-card .name')
-    ).map((name) => name.textContent!.trim());
+    ).map((name) => name.textContent.trim());
 
   const update = async (...args: Parameters<HomeComponent['update']>) => {
-    fixture.ngZone!.run(() => component.update(...args));
+    fixture.componentInstance.update(...args);
     await fixture.whenStable();
-    fixture.detectChanges();
   };
 
   beforeEach(() => {
     localStorage.clear();
-    TestBed.configureTestingModule({
-      imports: [
-        FeatureModule,
-        FormsModule,
-        HttpClientTestingModule,
-        RouterTestingModule,
-      ],
-      declarations: [HeaderComponent, HomeComponent],
-    });
+    TestBed.configureTestingModule({ providers: TEST_PROVIDERS });
     fixture = TestBed.createComponent(HomeComponent);
-    component = fixture.componentInstance;
-    http = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
   });
 
-  it('should show the sections by default', () => {
-    flushCatalogue(http);
-    fixture.detectChanges();
+  it('should show the sections by default', async () => {
+    flushCatalogue();
+    await fixture.whenStable();
     expect(cards()).toEqual(['Shrill', 'Pen15', 'Venom']);
-    expect(fixture.nativeElement.querySelectorAll('.popular li').length).toBe(1);
+    expect(fixture.nativeElement.querySelectorAll('.popular li').length).toBe(
+      1
+    );
   });
 
   it('should search every section, ignoring case', async () => {
-    flushCatalogue(http);
+    flushCatalogue();
     await update(' dark ', 'featured');
     expect(cards()).toEqual(['The Dark Knight']);
   });
 
   it('should sort by rating and by title', async () => {
-    flushCatalogue(http);
+    flushCatalogue();
     await update('', 'rating');
     expect(cards()).toEqual(['Pen15', 'Venom', 'Shrill', 'The Dark Knight']);
     await update('', 'title');
@@ -66,14 +48,28 @@ describe('HomeComponent', () => {
     expect(cards()).toEqual(['Pen15', 'The Dark Knight', 'Venom']);
   });
 
-  it('should let the visitor retry after a failed load', () => {
-    http.expectOne('assets/data/trending-movies.json').error(
-      new ProgressEvent('error')
-    );
-    fixture.detectChanges();
+  it('should restore the list from the URL', async () => {
+    flushCatalogue();
+    fixture.componentRef.setInput('q', 'e');
+    fixture.componentRef.setInput('sort', 'title');
+    await fixture.whenStable();
+    expect(cards()).toEqual(['Pen15', 'The Dark Knight', 'Venom']);
+    expect(fixture.nativeElement.querySelector('input').value).toBe('e');
+  });
+
+  it('should let the visitor retry after a failed load', async () => {
+    const http = TestBed.inject(HttpTestingController);
+    http
+      .expectOne('assets/data/trending-movies.json')
+      .error(new ProgressEvent('error'));
+    http.match(() => true); // The other two were cancelled.
+    await fixture.whenStable();
     fixture.nativeElement.querySelector('[role="alert"] button').click();
-    http.match('assets/data/theatre-movies.json');
-    expect(component.failed).toBeFalse();
-    expect(http.match('assets/data/trending-movies.json').length).toBe(1);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[role="alert"]')).toBeNull();
+
+    flushCatalogue();
+    await fixture.whenStable();
+    expect(cards().length).toBe(3);
   });
 });

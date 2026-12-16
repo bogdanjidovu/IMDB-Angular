@@ -1,14 +1,16 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
+import { Component, input, model } from '@angular/core';
+import { NgbRating } from '@ng-bootstrap/ng-bootstrap/rating';
 
 @Component({
   selector: 'app-star-rating',
+  imports: [DecimalPipe, NgbRating, NgTemplateOutlet],
   templateUrl: './star-rating.component.html',
-  styleUrls: ['./star-rating.component.scss'],
+  styleUrl: './star-rating.component.scss',
 })
 export class StarRatingComponent {
-  @Input() rating: any;
-  @Input() isReadOnly: boolean = false;
+  readonly rating = model.required<number>();
+  readonly isReadOnly = input(false);
   /** Id of the visible error message, when the chosen rating is invalid. */
-  @Input() errorId = '';
-  @Output() ratingChange = new EventEmitter<number>();
+  readonly errorId = input('');
 }

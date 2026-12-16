@@ -2,7 +2,7 @@
 
 Movie Rater: a personal portfolio project for a CV, not a product launch. Keep it simple.
 
-Frontend-only Angular 14 movie app (in `frontend/`). There is no backend: movies come from JSON files in `frontend/src/assets/data`.
+Frontend-only Angular 22 movie app (in `frontend/`). There is no backend: movies come from JSON files in `frontend/src/assets/data`.
 
 ## Git rules
 
@@ -19,6 +19,7 @@ Frontend-only Angular 14 movie app (in `frontend/`). There is no backend: movies
 
 ## Code
 
+- Standalone components, `inject()`, `@if` / `@for` and signals. There is no zone.js, so anything the screen shows must be a signal, or it will not update.
 - `services/movie.service.ts` loads the movies. Movie ids are unique across the three JSON files.
 - `services/storage.ts` wraps localStorage. Always go through it: GitHub Pages projects of one account share localStorage, so keys need its prefix.
 - Profile, watchlist and review services hold the visitor's own data. There are no accounts and no login, so never add a password field.
@@ -35,6 +36,7 @@ Frontend-only Angular 14 movie app (in `frontend/`). There is no backend: movies
 ## Running it
 
 - From `frontend/` in WSL: `npx ng serve --port 4300 --poll 1500`. Without `--poll`, changes under `/mnt/d` are not picked up.
-- `ng build` fails in WSL with "The service is no longer running", because `node_modules` was installed on Windows and has the Windows `esbuild` binary.
+- Run `npm install` on the same system that runs the app. A `node_modules` installed on Windows does not work in WSL, and the other way round, because `esbuild` and others ship a binary per system.
+- Angular 22 needs Node 22.22.3+, 24.15+ or 26+.
 - All unit tests should pass: `npx ng test --watch=false --browsers=ChromeHeadless`, with `CHROME_BIN` set to a Chrome or Chromium binary.
 - Files here use CRLF line endings but are committed with LF, so `git status` in WSL lists almost every file. Use `git diff --ignore-space-at-eol` to see real changes.

@@ -1,25 +1,25 @@
-import { Injectable } from '@angular/core';
+import { Service, signal } from '@angular/core';
 import { Review } from '../models/movie';
 import { load, save } from './storage';
 
 /** The visitor's own reviews, one per movie, kept in this browser. */
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class ReviewService {
-  private reviews = load<Record<number, Review>>('reviews', {});
+  private readonly reviews = signal(
+    load<Record<number, Review>>('reviews', {})
+  );
 
   get(movieId: number): Review | undefined {
-    return this.reviews[movieId];
+    return this.reviews()[movieId];
   }
 
   set(movieId: number, review: Review) {
-    this.reviews[movieId] = review;
-    save('reviews', this.reviews);
+    this.reviews.update((reviews) => ({ ...reviews, [movieId]: review }));
+    save('reviews', this.reviews());
   }
 
   remove(movieId: number) {
-    delete this.reviews[movieId];
-    save('reviews', this.reviews);
+    this.reviews.update(({ [movieId]: removed, ...others }) => others);
+    save('reviews', this.reviews());
   }
 }

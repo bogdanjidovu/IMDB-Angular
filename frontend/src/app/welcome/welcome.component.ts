@@ -1,20 +1,23 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ProfileService } from '../services/profile.service';
 
 @Component({
   selector: 'app-welcome',
+  imports: [FormsModule],
   templateUrl: './welcome.component.html',
-  styleUrls: ['./welcome.component.scss'],
+  styleUrl: './welcome.component.scss',
 })
 export class WelcomeComponent {
-  returning = this.profile.name !== null;
-  name = this.profile.name ?? '';
+  private readonly profile = inject(ProfileService);
+  private readonly router = inject(Router);
 
-  constructor(private profile: ProfileService, private router: Router) {}
+  protected readonly returning = this.profile.name() !== null;
+  readonly name = signal(this.profile.name() ?? '');
 
   start() {
-    this.profile.save(this.name);
+    this.profile.save(this.name());
     this.router.navigate(['/home']);
   }
 }

@@ -1,24 +1,20 @@
-import { Injectable } from '@angular/core';
+import { computed, Service, signal } from '@angular/core';
 import { load, save } from './storage';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class WatchlistService {
-  private ids = load<number[]>('watchlist', []);
+  private readonly ids = signal(load<number[]>('watchlist', []));
 
-  get count() {
-    return this.ids.length;
-  }
+  readonly count = computed(() => this.ids().length);
 
   has(id: number) {
-    return this.ids.includes(id);
+    return this.ids().includes(id);
   }
 
   toggle(id: number) {
-    this.ids = this.has(id)
-      ? this.ids.filter((saved) => saved !== id)
-      : [...this.ids, id];
-    save('watchlist', this.ids);
+    this.ids.update((ids) =>
+      ids.includes(id) ? ids.filter((saved) => saved !== id) : [...ids, id]
+    );
+    save('watchlist', this.ids());
   }
 }

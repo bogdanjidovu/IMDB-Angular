@@ -1,23 +1,23 @@
-<a class="link" [routerLink]="['/movie', movie.id]">
-  <app-cover [movie]="movie"></app-cover>
+<a class="link" [routerLink]="['/movie', movie().id]">
+  <app-cover [movie]="movie()" />
   <app-star-rating
     class="rating"
-    [rating]="movie.rating"
+    [rating]="movie().rating"
     [isReadOnly]="true"
-  ></app-star-rating>
-  <span class="name">{{ movie.name }}</span>
+  />
+  <span class="name">{{ movie().name }}</span>
 </a>
 
 <button
   type="button"
   class="save"
-  [class.saved]="watchlist.has(movie.id)"
+  [class.saved]="watchlist.has(movie().id)"
   [attr.aria-label]="
-    (watchlist.has(movie.id) ? 'Remove from' : 'Add to') +
+    (watchlist.has(movie().id) ? 'Remove from' : 'Add to') +
     ' watchlist: ' +
-    movie.name
+    movie().name
   "
-  (click)="watchlist.toggle(movie.id)"
+  (click)="watchlist.toggle(movie().id)"
 >
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path d="M18 21l-6-4.5L6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" />

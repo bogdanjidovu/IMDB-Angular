@@ -1,25 +1,42 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { forkJoin, map, shareReplay } from 'rxjs';
+import { computed, inject, Service } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { forkJoin } from 'rxjs';
 import { Movie } from '../models/movie';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class MovieService {
-  readonly catalogue$ = forkJoin({
-    trending: this.http.get<Movie[]>('assets/data/trending-movies.json'),
-    theatre: this.http.get<Movie[]>('assets/data/theatre-movies.json'),
-    popular: this.http.get<Movie[]>('assets/data/popular-movies.json'),
-  }).pipe(shareReplay(1));
+  private readonly http = inject(HttpClient);
 
-  readonly movies$ = this.catalogue$.pipe(
-    map(({ trending, theatre, popular }) => [
-      ...trending,
-      ...theatre,
-      ...popular,
-    ])
+  private readonly data = rxResource({
+    stream: () =>
+      forkJoin({
+        trending: this.http.get<Movie[]>('assets/data/trending-movies.json'),
+        theatre: this.http.get<Movie[]>('assets/data/theatre-movies.json'),
+        popular: this.http.get<Movie[]>('assets/data/popular-movies.json'),
+      }),
+  });
+
+  /** The movies by section, undefined until they are loaded. */
+  readonly catalogue = computed(() =>
+    this.data.hasValue() ? this.data.value() : undefined
   );
 
-  constructor(private http: HttpClient) {}
+  /** Every movie in one list, undefined until they are loaded. */
+  readonly all = computed(() => {
+    const catalogue = this.catalogue();
+    return (
+      catalogue && [
+        ...catalogue.trending,
+        ...catalogue.theatre,
+        ...catalogue.popular,
+      ]
+    );
+  });
+
+  readonly failed = computed(() => this.data.status() === 'error');
+
+  retry() {
+    this.data.reload();
+  }
 }

@@ -12,9 +12,3 @@ export interface Movie {
   rating: number;
   reviews: Review[];
 }
-
-export interface Catalogue {
-  trending: Movie[];
-  theatre: Movie[];
-  popular: Movie[];
-}
