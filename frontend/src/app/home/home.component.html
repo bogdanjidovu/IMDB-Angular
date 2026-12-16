@@ -1,73 +1,106 @@
 <app-header></app-header>
-<div class="home-container">
-  <div class="all-movies">
-    <div class="trending-movies">
-      <div class="top">
-        <h4>Trending Movies</h4>
-        <div class="view-all">View All</div>
+<main class="home">
+  <h1 class="visually-hidden">Movies</h1>
+
+  <div class="catalogue">
+    <div class="toolbar" role="search">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
+        </svg>
+        <input
+          type="search"
+          class="form-control"
+          aria-label="Search movies"
+          placeholder="Search movies"
+          [ngModel]="query"
+          (ngModelChange)="update($event, sort)"
+        />
       </div>
-      <div class="movies-thumbnail">
-        <div class="movie" *ngFor="let movie of trendingMovies">
-          <div class="cover" (click)="goToMovie('trending', movie.id)">
-            <img [src]="movie.cover" alt="" />
-          </div>
-          <div class="detail">
-            <div class="name" (click)="goToMovie('trending', movie.id)">
-              {{ movie.name }}
-            </div>
-            <div class="rating">
-              <span class="rating-value">{{ movie.rating }}</span>
-              <app-star-rating
-                [rating]="movie.rating"
-                [isReadOnly]="true"
-              ></app-star-rating>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="theatre-movies">
-      <div class="top">
-        <h4>Popular in Theatres</h4>
-        <div class="view-all">View All</div>
-      </div>
-      <div class="movies-thumbnail">
-        <div class="movie" *ngFor="let movie of theatreMovies">
-          <div class="cover" (click)="goToMovie('theatre', movie.id)">
-            <img [src]="movie.cover" alt="" />
-          </div>
-          <div class="detail">
-            <div class="name" (click)="goToMovie('theatre', movie.id)">
-              {{ movie.name }}
-            </div>
-            <div class="rating">
-              <span class="rating-value">{{ movie.rating }}</span>
-              <app-star-rating
-                [rating]="movie.rating"
-                [isReadOnly]="true"
-              ></app-star-rating>
-            </div>
-          </div>
-        </div>
+
+      <div class="sort">
+        <label for="sort">Sort by</label>
+        <select
+          id="sort"
+          class="form-select"
+          [ngModel]="sort"
+          (ngModelChange)="update(query, $event)"
+        >
+          <option value="featured">Featured</option>
+          <option value="rating">Highest rated</option>
+          <option value="title">Title A–Z</option>
+        </select>
       </div>
     </div>
+
+    <div class="message" role="alert" *ngIf="failed">
+      <p>We couldn’t load the movies. Check your connection and try again.</p>
+      <button type="button" class="btn btn-primary" (click)="load()">
+        Try again
+      </button>
+    </div>
+
+    <ng-container *ngIf="catalogue && isFeatured">
+      <section aria-labelledby="trending-title">
+        <h2 id="trending-title">Trending movies</h2>
+        <ul class="movie-grid">
+          <li *ngFor="let movie of catalogue.trending">
+            <app-movie-card [movie]="movie"></app-movie-card>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="theatre-title">
+        <h2 id="theatre-title">Popular in theatres</h2>
+        <ul class="movie-grid">
+          <li *ngFor="let movie of catalogue.theatre">
+            <app-movie-card [movie]="movie"></app-movie-card>
+          </li>
+        </ul>
+      </section>
+    </ng-container>
+
+    <section aria-labelledby="results-title" *ngIf="catalogue && !isFeatured">
+      <h2 id="results-title" role="status">
+        {{ results.length }} {{ results.length === 1 ? "movie" : "movies" }}
+        <ng-container *ngIf="query.trim()">for “{{ query.trim() }}”</ng-container>
+      </h2>
+      <ul class="movie-grid" *ngIf="results.length; else noResults">
+        <li *ngFor="let movie of results">
+          <app-movie-card [movie]="movie"></app-movie-card>
+        </li>
+      </ul>
+      <ng-template #noResults>
+        <div class="message">
+          <p>Check the spelling, or try part of the title.</p>
+          <button
+            type="button"
+            class="btn btn-outline-primary"
+            (click)="update('', sort)"
+          >
+            Clear search
+          </button>
+        </div>
+      </ng-template>
+    </section>
   </div>
-  <div class="popular-movies">
-    <h4>All Time Popular</h4>
-    <div class="movies">
-      <div class="movie" *ngFor="let movie of popularMovies">
-        <div class="name" (click)="goToMovie('popular', movie.id)">
-          {{ movie.name }}
-        </div>
-        <div class="rating">
-          <span class="rating-value">{{ movie.rating }}</span>
+
+  <section
+    class="popular on-primary"
+    aria-labelledby="popular-title"
+    *ngIf="catalogue"
+  >
+    <h2 id="popular-title">All time popular</h2>
+    <ul>
+      <li *ngFor="let movie of catalogue.popular">
+        <a [routerLink]="['/movie', movie.id]">
+          <span class="name">{{ movie.name }}</span>
           <app-star-rating
             [rating]="movie.rating"
             [isReadOnly]="true"
           ></app-star-rating>
-        </div>
-      </div>
-      <div class="view-all">View all</div>
-    </div>
-  </div>
-</div>
+        </a>
+      </li>
+    </ul>
+  </section>
+</main>

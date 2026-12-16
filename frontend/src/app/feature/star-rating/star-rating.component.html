@@ -1,12 +1,31 @@
-<ng-template #t let-fill="fill">
-  <span class="star" [class.full]="fill === 100">
-    <span class="half" [style.width.%]="fill">&hearts;</span>&hearts;
-  </span>
+<span class="score" *ngIf="isReadOnly; else input">
+  <ng-container *ngTemplateOutlet="heart; context: { fill: 100 }"></ng-container>
+  <span aria-hidden="true">{{ rating | number: "1.1-2" }}</span>
+  <span class="visually-hidden">Rated {{ rating }} out of 5</span>
+</span>
+
+<ng-template #input>
+  <ngb-rating
+    class="input"
+    [(rate)]="rating"
+    (rateChange)="ratingChange.emit($event)"
+    [starTemplate]="heart"
+    [max]="5"
+    aria-label="Your rating"
+    [attr.aria-invalid]="errorId ? true : null"
+    [attr.aria-describedby]="errorId || null"
+  ></ngb-rating>
 </ng-template>
 
-<ngb-rating
-  [(rate)]="rating"
-  [starTemplate]="t"
-  [readonly]="isReadOnly"
-  [max]="5"
-></ngb-rating>
+<ng-template #heart let-fill="fill">
+  <svg
+    class="heart"
+    [class.full]="fill === 100"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <path
+      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"
+    />
+  </svg>
+</ng-template>

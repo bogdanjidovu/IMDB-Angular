@@ -1,0 +1,23 @@
+:host {
+  display: grid;
+  overflow: hidden;
+  aspect-ratio: 180 / 257;
+  background-color: var(--color-primary-soft);
+  border-radius: var(--radius);
+  // Keeps white posters from melting into the page.
+  outline: 1px solid var(--color-cover-edge);
+  outline-offset: -1px;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.initial {
+  place-self: center;
+  color: var(--color-primary);
+  font-size: 3rem;
+  font-weight: 700;
+}

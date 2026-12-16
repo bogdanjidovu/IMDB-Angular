@@ -1,0 +1,75 @@
+:host {
+  position: relative;
+  display: block;
+}
+
+.link {
+  display: block;
+
+  app-cover {
+    transition: transform var(--transition);
+  }
+
+  .rating {
+    display: block;
+    margin-top: 10px;
+  }
+
+  .name {
+    display: block;
+    margin-top: 2px;
+    font-weight: 500;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+    transition: color var(--transition);
+  }
+
+  &:hover {
+    app-cover {
+      transform: translateY(-4px);
+    }
+
+    .name {
+      color: var(--color-primary);
+    }
+  }
+}
+
+// A 44px target around a 32px circle.
+.save {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+
+  svg {
+    width: 32px;
+    padding: 7px;
+    fill: transparent;
+    stroke: var(--color-primary);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    background-color: var(--color-bg);
+    border-radius: 50%;
+    transition: fill var(--transition), background-color var(--transition);
+  }
+
+  &:hover svg {
+    background-color: var(--color-primary-soft);
+  }
+
+  &.saved svg {
+    fill: var(--color-primary);
+  }
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+}

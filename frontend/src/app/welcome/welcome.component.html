@@ -1,0 +1,41 @@
+<main class="welcome">
+  <div class="intro on-primary">
+    <p class="logo">Movie Rater</p>
+    <p class="desc">
+      <span>Rate what you watch.</span>
+      <span>Save what’s next.</span>
+    </p>
+    <img
+      class="film"
+      src="assets/images/film.webp"
+      width="900"
+      height="1335"
+      alt=""
+    />
+  </div>
+
+  <form class="form" (ngSubmit)="start()">
+    <h1>{{ returning ? "Your name" : "Welcome" }}</h1>
+
+    <div class="field">
+      <label for="name">What should we call you? (optional)</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        class="form-control"
+        autocomplete="given-name"
+        maxlength="40"
+        aria-describedby="name-help"
+        [(ngModel)]="name"
+      />
+      <p class="help" id="name-help">
+        Your name, reviews and watchlist stay in this browser.
+      </p>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+      {{ returning ? "Save" : "Browse movies" }}
+    </button>
+  </form>
+</main>

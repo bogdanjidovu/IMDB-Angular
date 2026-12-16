@@ -1,22 +1,15 @@
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { AuthService } from '../services/auth.service';
+import { Component } from '@angular/core';
+import { ProfileService } from '../services/profile.service';
+import { WatchlistService } from '../services/watchlist.service';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
 })
-export class HeaderComponent implements OnInit {
-  constructor(private router: Router, private auth: AuthService) {}
-
-  ngOnInit(): void {}
-
-  goToHome() {
-    this.router.navigate(['home']);
-  }
-
-  logout() {
-    this.auth.logout();
-  }
+export class HeaderComponent {
+  constructor(
+    public profile: ProfileService,
+    public watchlist: WatchlistService
+  ) {}
 }

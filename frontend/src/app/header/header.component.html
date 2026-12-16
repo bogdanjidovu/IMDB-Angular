@@ -1,4 +1,35 @@
-<div class="header-container">
-  <div class="logo" (click)="goToHome()">IMDb</div>
-  <div class="logout" (click)="logout()">Logout</div>
-</div>
+<header class="header">
+  <a class="logo" routerLink="/home" aria-label="Movie Rater home">Movie Rater</a>
+
+  <nav aria-label="Main">
+    <a
+      class="link"
+      routerLink="/watchlist"
+      routerLinkActive="active"
+      #active="routerLinkActive"
+      [attr.aria-current]="active.isActive ? 'page' : null"
+    >
+      Watchlist
+      <span class="count" *ngIf="watchlist.count">{{ watchlist.count }}</span>
+    </a>
+
+    <a
+      class="profile"
+      routerLink="/welcome"
+      [attr.aria-label]="profile.name ? 'Change your name' : 'Add your name'"
+    >
+      <span class="avatar" aria-hidden="true">
+        <ng-container *ngIf="profile.name; else person">{{
+          profile.name.charAt(0)
+        }}</ng-container>
+        <ng-template #person>
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20a7 7 0 0 1 14 0"
+            />
+          </svg>
+        </ng-template>
+      </span>
+    </a>
+  </nav>
+</header>

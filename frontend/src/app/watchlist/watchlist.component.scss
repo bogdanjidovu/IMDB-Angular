@@ -1,0 +1,20 @@
+.banner {
+  padding-block: 32px;
+
+  h1 {
+    font-size: clamp(1.75rem, 5vw, 3rem);
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: var(--color-on-primary-muted);
+  }
+}
+
+.content {
+  padding-block: 32px 72px;
+
+  .movie-grid {
+    margin-top: 0;
+  }
+}
