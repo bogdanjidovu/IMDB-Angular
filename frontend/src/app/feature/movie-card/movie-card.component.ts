@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Movie } from '../../models/movie';
 import { WatchlistService } from '../../services/watchlist.service';
@@ -13,5 +13,11 @@ import { StarRatingComponent } from '../star-rating/star-rating.component';
 })
 export class MovieCardComponent {
   readonly movie = input.required<Movie>();
+  readonly toggled = output();
   protected readonly watchlist = inject(WatchlistService);
+
+  protected toggle() {
+    this.watchlist.toggle(this.movie().id);
+    this.toggled.emit();
+  }
 }

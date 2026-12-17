@@ -1,0 +1,31 @@
+// A 44px target around a 36px circle, like the profile link beside it.
+button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+
+  svg {
+    width: 36px;
+    padding: 7px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    border-radius: 50%;
+    transition: background-color var(--transition);
+  }
+
+  &:hover {
+    color: var(--color-primary-strong);
+
+    svg {
+      background-color: var(--color-primary-soft);
+    }
+  }
+}

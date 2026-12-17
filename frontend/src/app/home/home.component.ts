@@ -14,6 +14,10 @@ import { MovieService } from '../services/movie.service';
 
 type Sort = 'featured' | 'rating' | 'title';
 
+/** Lowercase and without accents, so that "amelie" finds "Amélie". */
+const plain = (text: string) =>
+  text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
 @Component({
   selector: 'app-home',
   imports: [
@@ -48,9 +52,9 @@ export class HomeComponent {
   );
 
   protected readonly results = computed(() => {
-    const query = this.query().trim().toLowerCase();
+    const query = plain(this.query().trim());
     const results = (this.movies.all() ?? []).filter((movie) =>
-      movie.name.toLowerCase().includes(query)
+      plain(movie.name).includes(query)
     );
     switch (this.sort()) {
       case 'rating':

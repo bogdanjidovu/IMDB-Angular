@@ -1,11 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { ThemeToggleComponent } from '../feature/theme-toggle/theme-toggle.component';
 import { ProfileService } from '../services/profile.service';
 
 @Component({
   selector: 'app-welcome',
-  imports: [FormsModule],
+  imports: [FormsModule, ThemeToggleComponent],
   templateUrl: './welcome.component.html',
   styleUrl: './welcome.component.scss',
 })

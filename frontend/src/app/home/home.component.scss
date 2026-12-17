@@ -41,6 +41,10 @@
   }
 }
 
+.see-all {
+  margin-top: 28px;
+}
+
 .message {
   display: grid;
   justify-items: start;
@@ -53,7 +57,7 @@
 }
 
 .popular {
-  --heart-color: var(--color-on-primary-muted);
+  --heart-color: var(--color-on-block-muted);
   padding: 32px var(--gutter) 40px;
 
   ul {
@@ -61,7 +65,7 @@
   }
 
   li + li {
-    border-top: 1px solid var(--color-on-primary-line);
+    border-top: 1px solid var(--color-on-block-line);
   }
 
   a {
@@ -101,5 +105,13 @@
 
   .popular {
     padding: 24px 40px;
+  }
+}
+
+// Keeps the list in view next to a long page, where it fits the screen.
+@media (min-width: 1200px) and (min-height: 700px) {
+  .popular-list {
+    position: sticky;
+    top: 24px;
   }
 }

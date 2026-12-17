@@ -14,6 +14,7 @@ export class MovieService {
         trending: this.http.get<Movie[]>('assets/data/trending-movies.json'),
         theatre: this.http.get<Movie[]>('assets/data/theatre-movies.json'),
         popular: this.http.get<Movie[]>('assets/data/popular-movies.json'),
+        more: this.http.get<Movie[]>('assets/data/more-movies.json'),
       }),
   });
 
@@ -30,6 +31,7 @@ export class MovieService {
         ...catalogue.trending,
         ...catalogue.theatre,
         ...catalogue.popular,
+        ...catalogue.more,
       ]
     );
   });

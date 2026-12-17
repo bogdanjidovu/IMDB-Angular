@@ -1,4 +1,12 @@
-import { Component, computed, inject, untracked } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  Injector,
+  viewChild,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MovieCardComponent } from '../feature/movie-card/movie-card.component';
 import { HeaderComponent } from '../header/header.component';
@@ -15,9 +23,27 @@ export class WatchlistComponent {
   protected readonly movies = inject(MovieService);
   protected readonly watchlist = inject(WatchlistService);
 
-  /** Untracked, so a movie removed by mistake stays here to be added back. */
-  protected readonly saved = computed(() => {
-    const movies = this.movies.all();
-    return untracked(() => movies?.filter(({ id }) => this.watchlist.has(id)));
-  });
+  private readonly injector = inject(Injector);
+  private readonly content =
+    viewChild.required<ElementRef<HTMLElement>>('content');
+
+  protected readonly saved = computed(() =>
+    this.movies.all()?.filter(({ id }) => this.watchlist.has(id))
+  );
+
+  /**
+   * The focused bookmark leaves the page with its card. Hand the focus to the
+   * next one, or to "Browse movies" once the list is empty.
+   */
+  protected focusAfterRemoving(index: number) {
+    afterNextRender(
+      () => {
+        const targets = this.content().nativeElement.querySelectorAll<HTMLElement>(
+          '.save, .btn'
+        );
+        (targets[index] ?? targets[targets.length - 1])?.focus();
+      },
+      { injector: this.injector }
+    );
+  }
 }

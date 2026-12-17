@@ -1,0 +1,548 @@
+[
+  {
+    "id": 23,
+    "name": "The Godfather",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/1c/Godfather_ver1.jpg",
+    "rating": 5.0,
+    "reviews": []
+  },
+  {
+    "id": 24,
+    "name": "Spirited Away",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/db/Spirited_Away_Japanese_poster.png",
+    "rating": 4.8,
+    "reviews": []
+  },
+  {
+    "id": 25,
+    "name": "Back to the Future",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/d2/Back_to_the_Future.jpg",
+    "rating": 4.4,
+    "reviews": []
+  },
+  {
+    "id": 26,
+    "name": "Parasite",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/53/Parasite_%282019_film%29.png",
+    "rating": 4.85,
+    "reviews": []
+  },
+  {
+    "id": 27,
+    "name": "Pulp Fiction",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/3/3b/Pulp_Fiction_%281994%29_poster.jpg",
+    "rating": 4.75,
+    "reviews": []
+  },
+  {
+    "id": 28,
+    "name": "The Lion King",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/3/3d/The_Lion_King_poster.jpg",
+    "rating": 4.4,
+    "reviews": []
+  },
+  {
+    "id": 29,
+    "name": "Interstellar",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg",
+    "rating": 3.7,
+    "reviews": []
+  },
+  {
+    "id": 30,
+    "name": "Amélie",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/53/Amelie_poster.jpg",
+    "rating": 3.5,
+    "reviews": []
+  },
+  {
+    "id": 31,
+    "name": "Jurassic Park",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/e7/Jurassic_Park_poster.jpg",
+    "rating": 3.4,
+    "reviews": []
+  },
+  {
+    "id": 32,
+    "name": "Get Out",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/a3/Get_Out_poster.png",
+    "rating": 4.25,
+    "reviews": []
+  },
+  {
+    "id": 33,
+    "name": "Star Wars",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/87/StarWarsMoviePoster1977.jpg",
+    "rating": 4.5,
+    "reviews": []
+  },
+  {
+    "id": 34,
+    "name": "Dune",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/8e/Dune_%282021_film%29.jpg",
+    "rating": 3.7,
+    "reviews": []
+  },
+  {
+    "id": 35,
+    "name": "The Godfather Part II",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/03/Godfather_part_ii.jpg",
+    "rating": 4.5,
+    "reviews": []
+  },
+  {
+    "id": 36,
+    "name": "Forrest Gump",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/67/Forrest_Gump_poster.jpg",
+    "rating": 4.1,
+    "reviews": []
+  },
+  {
+    "id": 37,
+    "name": "Fight Club",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/fc/Fight_Club_poster.jpg",
+    "rating": 3.35,
+    "reviews": []
+  },
+  {
+    "id": 38,
+    "name": "Goodfellas",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/7/7b/Goodfellas.jpg",
+    "rating": 4.6,
+    "reviews": []
+  },
+  {
+    "id": 39,
+    "name": "Se7en",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/68/Seven_%28movie%29_poster.jpg",
+    "rating": 3.25,
+    "reviews": []
+  },
+  {
+    "id": 40,
+    "name": "The Silence of the Lambs",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/86/The_Silence_of_the_Lambs_poster.jpg",
+    "rating": 4.3,
+    "reviews": []
+  },
+  {
+    "id": 41,
+    "name": "Schindler's List",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/3/38/Schindler%27s_List_movie.jpg",
+    "rating": 4.75,
+    "reviews": []
+  },
+  {
+    "id": 42,
+    "name": "Saving Private Ryan",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/ac/Saving_Private_Ryan_poster.jpg",
+    "rating": 4.55,
+    "reviews": []
+  },
+  {
+    "id": 43,
+    "name": "The Green Mile",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/e2/The_Green_Mile_%28movie_poster%29.jpg",
+    "rating": 3.05,
+    "reviews": []
+  },
+  {
+    "id": 44,
+    "name": "The Prestige",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/d2/Prestige_poster.jpg",
+    "rating": 3.3,
+    "reviews": []
+  },
+  {
+    "id": 45,
+    "name": "The Departed",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/50/Departed234.jpg",
+    "rating": 4.25,
+    "reviews": []
+  },
+  {
+    "id": 46,
+    "name": "Whiplash",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/01/Whiplash_poster.jpg",
+    "rating": 4.45,
+    "reviews": []
+  },
+  {
+    "id": 47,
+    "name": "Django Unchained",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/8b/Django_Unchained_Poster.jpg",
+    "rating": 4.05,
+    "reviews": []
+  },
+  {
+    "id": 48,
+    "name": "Inglourious Basterds",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/c3/Inglourious_Basterds_poster.jpg",
+    "rating": 3.45,
+    "reviews": []
+  },
+  {
+    "id": 49,
+    "name": "Memento",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/c7/Memento_poster.jpg",
+    "rating": 4.15,
+    "reviews": []
+  },
+  {
+    "id": 50,
+    "name": "Alien",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/c3/Alien_movie_poster.jpg",
+    "rating": 4.45,
+    "reviews": []
+  },
+  {
+    "id": 51,
+    "name": "Aliens",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/fb/Aliens_poster.jpg",
+    "rating": 4.2,
+    "reviews": []
+  },
+  {
+    "id": 52,
+    "name": "Raiders of the Lost Ark",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/4c/Raiders_of_the_Lost_Ark.jpg",
+    "rating": 4.3,
+    "reviews": []
+  },
+  {
+    "id": 53,
+    "name": "Jaws",
+    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Jaws_movie_poster.jpg/330px-Jaws_movie_poster.jpg",
+    "rating": 4.35,
+    "reviews": []
+  },
+  {
+    "id": 54,
+    "name": "E.T. the Extra-Terrestrial",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/66/E_t_the_extra_terrestrial_ver3.jpg",
+    "rating": 4.6,
+    "reviews": []
+  },
+  {
+    "id": 55,
+    "name": "The Empire Strikes Back",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/3/3f/The_Empire_Strikes_Back_%281980_film%29.jpg",
+    "rating": 4.1,
+    "reviews": []
+  },
+  {
+    "id": 56,
+    "name": "Blade Runner",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/9/9f/Blade_Runner_%281982_poster%29.png",
+    "rating": 4.2,
+    "reviews": []
+  },
+  {
+    "id": 57,
+    "name": "Blade Runner 2049",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/9/9b/Blade_Runner_2049_poster.png",
+    "rating": 4.05,
+    "reviews": []
+  },
+  {
+    "id": 58,
+    "name": "Die Hard",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/ca/Die_Hard_%281988_film%29_poster.jpg",
+    "rating": 3.6,
+    "reviews": []
+  },
+  {
+    "id": 59,
+    "name": "Heat",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/6c/Heatposter.jpg",
+    "rating": 3.8,
+    "reviews": []
+  },
+  {
+    "id": 60,
+    "name": "Casablanca",
+    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/CasablancaPoster-Gold.jpg/330px-CasablancaPoster-Gold.jpg",
+    "rating": 5.0,
+    "reviews": []
+  },
+  {
+    "id": 61,
+    "name": "Psycho",
+    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Psycho_%281960%29_theatrical_poster_%28retouched%29.jpg/330px-Psycho_%281960%29_theatrical_poster_%28retouched%29.jpg",
+    "rating": 4.85,
+    "reviews": []
+  },
+  {
+    "id": 62,
+    "name": "The Shining",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/1d/The_Shining_%281980%29_U.K._release_poster_-_The_tide_of_terror_that_swept_America_IS_HERE.jpg",
+    "rating": 3.4,
+    "reviews": []
+  },
+  {
+    "id": 63,
+    "name": "2001: A Space Odyssey",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/11/2001_A_Space_Odyssey_%281968%29.png",
+    "rating": 4.2,
+    "reviews": []
+  },
+  {
+    "id": 64,
+    "name": "Apocalypse Now",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/c2/Apocalypse_Now_poster.jpg",
+    "rating": 4.7,
+    "reviews": []
+  },
+  {
+    "id": 65,
+    "name": "Taxi Driver",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/3/33/Taxi_Driver_%281976_film_poster%29.jpg",
+    "rating": 4.7,
+    "reviews": []
+  },
+  {
+    "id": 66,
+    "name": "Rocky",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/18/Rocky_poster.jpg",
+    "rating": 3.5,
+    "reviews": []
+  },
+  {
+    "id": 67,
+    "name": "12 Angry Men",
+    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/12_Angry_Men_%281957_film_poster%29.jpg/330px-12_Angry_Men_%281957_film_poster%29.jpg",
+    "rating": 4.85,
+    "reviews": []
+  },
+  {
+    "id": 68,
+    "name": "The Good, the Bad and the Ugly",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/45/Good_the_bad_and_the_ugly_poster.jpg",
+    "rating": 4.5,
+    "reviews": []
+  },
+  {
+    "id": 69,
+    "name": "Princess Mononoke",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/8c/Princess_Mononoke_Japanese_poster.png",
+    "rating": 3.9,
+    "reviews": []
+  },
+  {
+    "id": 70,
+    "name": "Your Name",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/0b/Your_Name_poster.png",
+    "rating": 4.05,
+    "reviews": []
+  },
+  {
+    "id": 71,
+    "name": "Oldboy",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/67/Oldboykoreanposter.jpg",
+    "rating": 3.9,
+    "reviews": []
+  },
+  {
+    "id": 72,
+    "name": "Pan's Labyrinth",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/67/Pan%27s_Labyrinth.jpg",
+    "rating": 4.9,
+    "reviews": []
+  },
+  {
+    "id": 73,
+    "name": "City of God",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/10/CidadedeDeus.jpg",
+    "rating": 3.95,
+    "reviews": []
+  },
+  {
+    "id": 74,
+    "name": "Life Is Beautiful",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/7/7c/Vitaebella.jpg",
+    "rating": 2.9,
+    "reviews": []
+  },
+  {
+    "id": 75,
+    "name": "Cinema Paradiso",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/86/CinemaParadiso.jpg",
+    "rating": 4.0,
+    "reviews": []
+  },
+  {
+    "id": 76,
+    "name": "Toy Story",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/13/Toy_Story.jpg",
+    "rating": 4.8,
+    "reviews": []
+  },
+  {
+    "id": 77,
+    "name": "Finding Nemo",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/29/Finding_Nemo.jpg",
+    "rating": 4.5,
+    "reviews": []
+  },
+  {
+    "id": 78,
+    "name": "WALL-E",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/4c/WALL-E_poster.jpg",
+    "rating": 4.75,
+    "reviews": []
+  },
+  {
+    "id": 79,
+    "name": "Up",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/05/Up_%282009_film%29.jpg",
+    "rating": 4.4,
+    "reviews": []
+  },
+  {
+    "id": 80,
+    "name": "Ratatouille",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/50/RatatouillePoster.jpg",
+    "rating": 4.8,
+    "reviews": []
+  },
+  {
+    "id": 81,
+    "name": "Coco",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/9/98/Coco_%282017_film%29_poster.jpg",
+    "rating": 4.05,
+    "reviews": []
+  },
+  {
+    "id": 82,
+    "name": "Inside Out",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/0a/Inside_Out_%282015_film%29_poster.jpg",
+    "rating": 4.7,
+    "reviews": []
+  },
+  {
+    "id": 83,
+    "name": "Shrek",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/7/7b/Shrek_%282001_animated_feature_film%29.jpg",
+    "rating": 4.2,
+    "reviews": []
+  },
+  {
+    "id": 84,
+    "name": "Spider-Man: Into the Spider-Verse",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/fa/Spider-Man_Into_the_Spider-Verse_poster.png",
+    "rating": 4.35,
+    "reviews": []
+  },
+  {
+    "id": 85,
+    "name": "Black Panther",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/d6/Black_Panther_%28film%29_poster.jpg",
+    "rating": 4.4,
+    "reviews": []
+  },
+  {
+    "id": 86,
+    "name": "Avengers: Endgame",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg",
+    "rating": 3.9,
+    "reviews": []
+  },
+  {
+    "id": 87,
+    "name": "Iron Man",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/02/Iron_Man_%282008_film%29_poster.jpg",
+    "rating": 3.95,
+    "reviews": []
+  },
+  {
+    "id": 88,
+    "name": "Joker",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/e1/Joker_%282019_film%29_poster.jpg",
+    "rating": 2.95,
+    "reviews": []
+  },
+  {
+    "id": 89,
+    "name": "Mad Max: Fury Road",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/6e/Mad_Max_Fury_Road.jpg",
+    "rating": 4.5,
+    "reviews": []
+  },
+  {
+    "id": 90,
+    "name": "Arrival",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/df/Arrival%2C_Movie_Poster.jpg",
+    "rating": 4.05,
+    "reviews": []
+  },
+  {
+    "id": 91,
+    "name": "Knives Out",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/1f/Knives_Out_poster.jpeg",
+    "rating": 4.1,
+    "reviews": []
+  },
+  {
+    "id": 92,
+    "name": "The Grand Budapest Hotel",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/1c/The_Grand_Budapest_Hotel.png",
+    "rating": 4.4,
+    "reviews": []
+  },
+  {
+    "id": 93,
+    "name": "La La Land",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/ab/La_La_Land_%28film%29.png",
+    "rating": 4.7,
+    "reviews": []
+  },
+  {
+    "id": 94,
+    "name": "The Social Network",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/8c/The_Social_Network_film_poster.png",
+    "rating": 4.75,
+    "reviews": []
+  },
+  {
+    "id": 95,
+    "name": "The Truman Show",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/cd/Trumanshow.jpg",
+    "rating": 4.5,
+    "reviews": []
+  },
+  {
+    "id": 96,
+    "name": "Good Will Hunting",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/52/Good_Will_Hunting.png",
+    "rating": 3.55,
+    "reviews": []
+  },
+  {
+    "id": 97,
+    "name": "The Big Lebowski",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/3/35/Biglebowskiposter.jpg",
+    "rating": 3.55,
+    "reviews": []
+  },
+  {
+    "id": 98,
+    "name": "Everything Everywhere All at Once",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/1e/Everything_Everywhere_All_at_Once.jpg",
+    "rating": 4.05,
+    "reviews": []
+  },
+  {
+    "id": 99,
+    "name": "Oppenheimer",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/4a/Oppenheimer_%28film%29.jpg",
+    "rating": 4.5,
+    "reviews": []
+  },
+  {
+    "id": 100,
+    "name": "Barbie",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/0b/Barbie_2023_poster.jpg",
+    "rating": 4.0,
+    "reviews": []
+  }
+]

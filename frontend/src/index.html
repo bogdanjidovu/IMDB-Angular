@@ -6,6 +6,18 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#5a1bb8">
+  <script>
+    // Picks the theme before the page is drawn: the visitor's choice, or else
+    // what their device uses. ThemeService changes it later.
+    (() => {
+      let theme;
+      try {
+        theme = JSON.parse(localStorage.getItem('movie-rater:theme'));
+      } catch {}
+      theme ??= matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.bsTheme = theme;
+    })();
+  </script>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

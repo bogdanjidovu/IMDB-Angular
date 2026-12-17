@@ -4,7 +4,7 @@
   aspect-ratio: 180 / 257;
   background-color: var(--color-primary-soft);
   border-radius: var(--radius);
-  // Keeps white posters from melting into the page.
+  // Keeps white or black posters from melting into the page.
   outline: 1px solid var(--color-cover-edge);
   outline-offset: -1px;
 }

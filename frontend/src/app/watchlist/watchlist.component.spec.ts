@@ -28,13 +28,22 @@ describe('WatchlistComponent', () => {
     );
   });
 
-  it('should keep a removed movie on screen so it can be added back', async () => {
+  it('should take a removed movie off the list and move the focus on', async () => {
+    TestBed.inject(WatchlistService).toggle(1);
     TestBed.inject(WatchlistService).toggle(3);
     await open();
+    const remove = async () => {
+      fixture.nativeElement.querySelector('app-movie-card button').click();
+      await fixture.whenStable();
+    };
+
+    expect(cards()).toBe(2);
+    await remove();
     expect(cards()).toBe(1);
-    fixture.nativeElement.querySelector('app-movie-card button').click();
-    await fixture.whenStable();
-    expect(TestBed.inject(WatchlistService).count()).toBe(0);
-    expect(cards()).toBe(1);
+    expect(document.activeElement?.ariaLabel).toContain('Venom');
+
+    await remove();
+    expect(cards()).toBe(0);
+    expect(document.activeElement?.textContent).toBe('Browse movies');
   });
 });

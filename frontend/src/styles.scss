@@ -2,10 +2,15 @@
   --color-primary: #6d2ed6;
   --color-primary-strong: #5a1bb8;
   --color-primary-soft: #f1eafd;
-  --color-on-primary: #fff;
-  --color-on-primary-muted: #ddccfa;
-  --color-on-primary-line: rgba(255, 255, 255, 0.18);
   --color-primary-pressed: #481496;
+  --color-on-primary: #fff;
+
+  // The solid purple block. What sits on it is the same in both themes.
+  --color-block: #5a1bb8;
+  --color-on-block: #fff;
+  --color-on-block-soft: #f1eafd;
+  --color-on-block-muted: #ddccfa;
+  --color-on-block-line: rgba(255, 255, 255, 0.18);
 
   --color-bg: #fff;
   --color-text: #1c1427;
@@ -25,6 +30,26 @@
   --bs-body-font-family: "Figtree", system-ui, sans-serif;
   --bs-body-color: var(--color-text);
   --bs-body-bg: var(--color-bg);
+}
+
+// Bootstrap uses the same attribute for its own dark styles. index.html sets it
+// on load and ThemeService changes it.
+[data-bs-theme="dark"] {
+  --color-primary: #b998f7;
+  --color-primary-strong: #cfb8fb;
+  --color-primary-soft: #2d2143;
+  --color-primary-pressed: #e2d4fd;
+  --color-on-primary: #1c1030;
+
+  --color-block: #4c1d95;
+
+  --color-bg: #15111d;
+  --color-text: #f1edf7;
+  --color-text-muted: #b0a7c0;
+  --color-border: #352c45;
+  --color-border-strong: #857a99;
+  --color-danger: #ffb4ab;
+  --color-cover-edge: rgba(255, 255, 255, 0.14);
 }
 
 h1,
@@ -61,10 +86,10 @@ a {
 }
 
 // Solid purple areas: light text and a light focus ring.
-.on-primary {
-  --focus-ring: #fff;
-  color: var(--color-on-primary);
-  background-color: var(--color-primary-strong);
+.block {
+  --focus-ring: var(--color-on-block);
+  color: var(--color-on-block);
+  background-color: var(--color-block);
 }
 
 .btn {
@@ -83,10 +108,13 @@ a {
 }
 
 .btn-primary {
+  --bs-btn-color: var(--color-on-primary);
   --bs-btn-bg: var(--color-primary);
   --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-on-primary);
   --bs-btn-hover-bg: var(--color-primary-strong);
   --bs-btn-hover-border-color: var(--color-primary-strong);
+  --bs-btn-active-color: var(--color-on-primary);
   --bs-btn-active-bg: var(--color-primary-pressed);
   --bs-btn-active-border-color: var(--color-primary-pressed);
 }
@@ -102,16 +130,17 @@ a {
   --bs-btn-active-border-color: var(--color-primary-pressed);
 }
 
+// For use on a purple block.
 .btn-light {
-  --bs-btn-color: var(--color-primary-strong);
-  --bs-btn-bg: var(--color-bg);
-  --bs-btn-border-color: var(--color-bg);
-  --bs-btn-hover-color: var(--color-primary-strong);
-  --bs-btn-hover-bg: var(--color-primary-soft);
-  --bs-btn-hover-border-color: var(--color-primary-soft);
-  --bs-btn-active-color: var(--color-primary-strong);
-  --bs-btn-active-bg: var(--color-on-primary-muted);
-  --bs-btn-active-border-color: var(--color-on-primary-muted);
+  --bs-btn-color: var(--color-block);
+  --bs-btn-bg: var(--color-on-block);
+  --bs-btn-border-color: var(--color-on-block);
+  --bs-btn-hover-color: var(--color-block);
+  --bs-btn-hover-bg: var(--color-on-block-soft);
+  --bs-btn-hover-border-color: var(--color-on-block-soft);
+  --bs-btn-active-color: var(--color-block);
+  --bs-btn-active-bg: var(--color-on-block-muted);
+  --bs-btn-active-border-color: var(--color-on-block-muted);
 }
 
 .form-control,

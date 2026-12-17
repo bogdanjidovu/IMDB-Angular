@@ -1,7 +1,7 @@
 <app-header />
 
 <main>
-  <div class="banner on-primary">
+  <div class="banner block">
     <div class="wrap">
       <h1>Watchlist</h1>
       <p role="status">
@@ -11,7 +11,7 @@
     </div>
   </div>
 
-  <div class="wrap content">
+  <div class="wrap content" #content>
     @if (movies.failed()) {
       <p role="alert">
         We couldn’t load your movies. Reload the page to try again.
@@ -22,7 +22,12 @@
       @if (saved.length) {
         <ul class="movie-grid">
           @for (movie of saved; track movie.id) {
-            <li><app-movie-card [movie]="movie" /></li>
+            <li>
+              <app-movie-card
+                [movie]="movie"
+                (toggled)="focusAfterRemoving($index)"
+              />
+            </li>
           }
         </ul>
       } @else {

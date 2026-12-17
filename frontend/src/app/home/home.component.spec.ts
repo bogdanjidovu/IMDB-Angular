@@ -26,7 +26,7 @@ describe('HomeComponent', () => {
   it('should show the sections by default', async () => {
     flushCatalogue();
     await fixture.whenStable();
-    expect(cards()).toEqual(['Shrill', 'Pen15', 'Venom']);
+    expect(cards()).toEqual(['Shrill', 'Pen15', 'Venom', 'Amélie']);
     expect(fixture.nativeElement.querySelectorAll('.popular li').length).toBe(
       1
     );
@@ -38,23 +38,51 @@ describe('HomeComponent', () => {
     expect(cards()).toEqual(['The Dark Knight']);
   });
 
+  it('should find accented titles with or without the accent', async () => {
+    flushCatalogue();
+    await update('amelie', 'featured');
+    expect(cards()).toEqual(['Amélie']);
+    await update('Amélie', 'featured');
+    expect(cards()).toEqual(['Amélie']);
+  });
+
+  it('should link to the full list', async () => {
+    flushCatalogue();
+    await fixture.whenStable();
+    const link = fixture.nativeElement.querySelector('.see-all');
+    expect(link.textContent.trim()).toBe('See all 5 movies');
+    expect(link.getAttribute('href')).toBe('/home?sort=title');
+  });
+
   it('should sort by rating and by title', async () => {
     flushCatalogue();
     await update('', 'rating');
-    expect(cards()).toEqual(['Pen15', 'Venom', 'Shrill', 'The Dark Knight']);
+    expect(cards()).toEqual([
+      'Pen15',
+      'Venom',
+      'Shrill',
+      'The Dark Knight',
+      'Amélie',
+    ]);
     await update('', 'title');
-    expect(cards()).toEqual(['Pen15', 'Shrill', 'The Dark Knight', 'Venom']);
-    await update('e', 'title');
-    expect(cards()).toEqual(['Pen15', 'The Dark Knight', 'Venom']);
+    expect(cards()).toEqual([
+      'Amélie',
+      'Pen15',
+      'Shrill',
+      'The Dark Knight',
+      'Venom',
+    ]);
+    await update('en', 'title');
+    expect(cards()).toEqual(['Pen15', 'Venom']);
   });
 
   it('should restore the list from the URL', async () => {
     flushCatalogue();
-    fixture.componentRef.setInput('q', 'e');
+    fixture.componentRef.setInput('q', 'en');
     fixture.componentRef.setInput('sort', 'title');
     await fixture.whenStable();
-    expect(cards()).toEqual(['Pen15', 'The Dark Knight', 'Venom']);
-    expect(fixture.nativeElement.querySelector('input').value).toBe('e');
+    expect(cards()).toEqual(['Pen15', 'Venom']);
+    expect(fixture.nativeElement.querySelector('input').value).toBe('en');
   });
 
   it('should let the visitor retry after a failed load', async () => {
@@ -62,7 +90,7 @@ describe('HomeComponent', () => {
     http
       .expectOne('assets/data/trending-movies.json')
       .error(new ProgressEvent('error'));
-    http.match(() => true); // The other two were cancelled.
+    http.match(() => true); // The others were cancelled.
     await fixture.whenStable();
     fixture.nativeElement.querySelector('[role="alert"] button').click();
     fixture.detectChanges();
@@ -70,6 +98,6 @@ describe('HomeComponent', () => {
 
     flushCatalogue();
     await fixture.whenStable();
-    expect(cards().length).toBe(3);
+    expect(cards().length).toBe(4);
   });
 });

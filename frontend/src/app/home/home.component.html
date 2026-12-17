@@ -61,6 +61,22 @@
             }
           </ul>
         </section>
+
+        <section aria-labelledby="more-title">
+          <h2 id="more-title">More movies</h2>
+          <ul class="movie-grid">
+            @for (movie of catalogue.more.slice(0, 12); track movie.id) {
+              <li><app-movie-card [movie]="movie" /></li>
+            }
+          </ul>
+          <a
+            class="btn btn-outline-primary see-all"
+            routerLink="/home"
+            [queryParams]="{ sort: 'title' }"
+          >
+            See all {{ movies.all()?.length }} movies
+          </a>
+        </section>
       } @else {
         <section aria-labelledby="results-title">
           <h2 id="results-title" role="status">
@@ -94,18 +110,20 @@
   </div>
 
   @if (movies.catalogue(); as catalogue) {
-    <section class="popular on-primary" aria-labelledby="popular-title">
-      <h2 id="popular-title">All time popular</h2>
-      <ul>
-        @for (movie of catalogue.popular; track movie.id) {
-          <li>
-            <a [routerLink]="['/movie', movie.id]">
-              <span class="name">{{ movie.name }}</span>
-              <app-star-rating [rating]="movie.rating" [isReadOnly]="true" />
-            </a>
-          </li>
-        }
-      </ul>
+    <section class="popular block" aria-labelledby="popular-title">
+      <div class="popular-list">
+        <h2 id="popular-title">All time popular</h2>
+        <ul>
+          @for (movie of catalogue.popular; track movie.id) {
+            <li>
+              <a [routerLink]="['/movie', movie.id]">
+                <span class="name">{{ movie.name }}</span>
+                <app-star-rating [rating]="movie.rating" [isReadOnly]="true" />
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
     </section>
   }
 </main>

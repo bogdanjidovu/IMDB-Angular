@@ -17,7 +17,7 @@ export function movie(id: number, name: string, rating: number): Movie {
   return { id, name, rating, cover: 'data:,', reviews: [] };
 }
 
-/** Answers the three catalogue requests with a small set of movies. */
+/** Answers the four catalogue requests with a small set of movies. */
 export function flushCatalogue() {
   const http = TestBed.inject(HttpTestingController);
   http
@@ -29,4 +29,7 @@ export function flushCatalogue() {
   http
     .expectOne('assets/data/popular-movies.json')
     .flush([movie(4, 'The Dark Knight', 4.2)]);
+  http
+    .expectOne('assets/data/more-movies.json')
+    .flush([movie(5, 'Amélie', 3.5)]);
 }

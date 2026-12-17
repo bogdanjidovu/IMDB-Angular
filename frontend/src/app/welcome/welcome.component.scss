@@ -1,8 +1,19 @@
 .welcome {
+  position: relative;
   display: grid;
   grid-template-rows: auto 1fr;
   min-height: 100vh;
   min-height: 100dvh;
+}
+
+.theme {
+  position: absolute;
+  top: 10px;
+  right: calc(var(--gutter) - 4px);
+  z-index: 2;
+  // On a phone it sits on the purple block.
+  --focus-ring: var(--color-on-block);
+  color: var(--color-on-block);
 }
 
 .intro {
@@ -59,6 +70,11 @@
 @media (min-width: 900px) {
   .welcome {
     grid-template: 1fr / 1fr 1fr;
+  }
+
+  .theme {
+    --focus-ring: var(--color-primary);
+    color: inherit;
   }
 
   .intro {

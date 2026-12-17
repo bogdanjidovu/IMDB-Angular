@@ -20,14 +20,16 @@ Frontend-only Angular 22 movie app (in `frontend/`). There is no backend: movies
 ## Code
 
 - Standalone components, `inject()`, `@if` / `@for` and signals. There is no zone.js, so anything the screen shows must be a signal, or it will not update.
-- `services/movie.service.ts` loads the movies. Movie ids are unique across the three JSON files.
+- `services/movie.service.ts` loads the movies. Movie ids are unique across the four JSON files. In `more-movies.json` (ids 23-100) the covers are Wikipedia poster URLs, and the ratings are Metacritic scores from Wikidata divided by 20.
 - `services/storage.ts` wraps localStorage. Always go through it: GitHub Pages projects of one account share localStorage, so keys need its prefix.
 - Profile, watchlist and review services hold the visitor's own data. There are no accounts and no login, so never add a password field.
 - Hearts mean ratings, and the bookmark means watchlist.
 
 ## Design
 
-- Minimal and modern, with purple as the main colour: white background and one solid purple block per page.
+- Minimal and modern, with purple as the main colour: a plain background (white or near black) and one solid purple block per page.
+- Light and dark mode: `data-bs-theme` on `<html>` switches the tokens and Bootstrap's own controls. A script in `index.html` sets it before the first paint, and `ThemeService` changes it. Give every new colour token a dark value and check its contrast in both.
+- Keep `inlineCritical` off in `angular.json`. It drops the dark tokens from the first paint, which makes dark mode flash white.
 - Use the colour, spacing and focus tokens in `frontend/src/styles.scss`. Do not put raw hex colours in components.
 - One typeface (Figtree). SVG icons, no emoji.
 - Ratings are hearts, shown by `app-star-rating`.

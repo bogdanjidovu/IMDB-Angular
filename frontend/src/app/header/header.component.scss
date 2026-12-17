@@ -85,3 +85,19 @@ nav {
     stroke-linecap: round;
   }
 }
+
+// The smallest phones have no room to spare.
+@media (max-width: 359px) {
+  nav {
+    gap: 0;
+  }
+
+  .logo {
+    font-size: 1.0625rem;
+  }
+
+  .link {
+    gap: 4px;
+    padding-inline: 4px;
+  }
+}
